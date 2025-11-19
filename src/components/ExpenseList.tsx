@@ -1,5 +1,16 @@
 import React from 'react';
 import { Expense, EXPENSE_CATEGORIES } from '../types/expense';
+import {
+  TrashIcon,
+  Component1Icon,
+  RocketIcon,
+  VideoIcon,
+  LightningBoltIcon,
+  HeartIcon,
+  BackpackIcon,
+  ReaderIcon,
+  DotsHorizontalIcon
+} from '@radix-ui/react-icons';
 
 interface ExpenseListProps {
   expenses: Expense[];
@@ -7,6 +18,20 @@ interface ExpenseListProps {
 }
 
 const ExpenseList: React.FC<ExpenseListProps> = ({ expenses, onDeleteExpense }) => {
+  const getCategoryIcon = (category: string) => {
+    const iconMap: Record<string, React.ReactNode> = {
+      food: <Component1Icon />,
+      transportation: <RocketIcon />,
+      entertainment: <VideoIcon />,
+      utilities: <LightningBoltIcon />,
+      healthcare: <HeartIcon />,
+      shopping: <BackpackIcon />,
+      education: <ReaderIcon />,
+      other: <DotsHorizontalIcon />
+    };
+    return iconMap[category] || <DotsHorizontalIcon />;
+  };
+
   const getCategoryLabel = (categoryValue: string): string => {
     const category = EXPENSE_CATEGORIES.find((cat) => cat.value === categoryValue);
     return category ? category.label : categoryValue;
@@ -51,6 +76,7 @@ const ExpenseList: React.FC<ExpenseListProps> = ({ expenses, onDeleteExpense }) 
               <div className="expense-header">
                 <h3 className="expense-description">{expense.description}</h3>
                 <span className={`expense-category category-${expense.category}`}>
+                  {getCategoryIcon(expense.category)}
                   {getCategoryLabel(expense.category)}
                 </span>
               </div>
@@ -65,7 +91,7 @@ const ExpenseList: React.FC<ExpenseListProps> = ({ expenses, onDeleteExpense }) 
                 onClick={() => onDeleteExpense(expense.id)}
                 aria-label="Delete expense"
               >
-                Delete
+                <TrashIcon />
               </button>
             </div>
           </div>

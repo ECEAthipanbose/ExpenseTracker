@@ -124,6 +124,10 @@ body {
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 .btn-primary:hover {
@@ -229,6 +233,14 @@ body {
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.expense-category svg {
+  width: 14px;
+  height: 14px;
 }
 
 .expense-date {
@@ -258,6 +270,14 @@ body {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-delete svg {
+  width: 16px;
+  height: 16px;
 }
 
 .btn-delete:hover {
@@ -303,11 +323,25 @@ body {
   text-align: center;
 }
 
+.summary-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.summary-card-header .summary-icon {
+  width: 20px;
+  height: 20px;
+  opacity: 0.9;
+}
+
 .summary-card h3 {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  margin-bottom: 0.5rem;
+  margin: 0;
   opacity: 0.8;
 }
 
@@ -367,6 +401,14 @@ body {
   border-radius: 12px;
   font-size: 0.7rem;
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.category-badge svg {
+  width: 12px;
+  height: 12px;
 }
 
 .category-count {

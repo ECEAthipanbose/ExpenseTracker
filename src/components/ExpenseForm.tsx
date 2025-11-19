@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ExpenseFormData, EXPENSE_CATEGORIES, ExpenseCategory } from '../types/expense';
+import { PlusIcon } from '@radix-ui/react-icons';
 
 interface ExpenseFormProps {
   onAddExpense: (data: ExpenseFormData) => void;
@@ -125,6 +126,7 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({ onAddExpense }) => {
       </div>
 
       <button type="submit" className="btn-primary">
+        <PlusIcon />
         Add Expense
       </button>
     </form>
